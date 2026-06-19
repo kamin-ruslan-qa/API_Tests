@@ -30,4 +30,41 @@ public class WdHubStatusTests extends TestBase {
                 .log().all()
                 .statusCode(401);
     }
+    @Test
+    public void checkingTextSelenoidTest() {
+        given()
+                .log().all()
+                .auth().basic("user1", "1234")
+                .when()
+                .get("/wd/hub/status")
+                .then()
+                .log().all()
+                .statusCode(200)
+                .body("value.message", is("Selenoid 1.11.3 built at 2024-05-25_12:34:40PM"));
+
+    }
+
+    @Test
+    public void jsonSchemaValidationTest() {
+        given()
+                .log().all()
+                .auth().basic("user1", "1234")
+                .when()
+                .get("/wd/hub/status")
+                .then()
+                .log().all()
+                .statusCode(200)
+                .body(matchesJsonSchemaInClasspath("schemas/wbhub_status_responce_schema.json"));
+    }
+    @Test
+    public void readyKeyTest() {
+        given()
+                .log().all()
+                .auth().basic("user1", "1234")
+                .when()
+                .get("/wd/hub/status")
+                .then()
+                .log().all()
+                .body("value.ready", is(true));
+    }
 }

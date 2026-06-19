@@ -114,6 +114,17 @@ public class StatusTests {
                 .body(matchesJsonSchemaInClasspath("schemas/status_response_schema.json"))
                 .body("total", is(5));
     }
+    @Test
+    public void unauthorizedTest() {
+        given()
+                .log().all()
+                .auth().basic("user1", "12345")
+                .when()
+                .get("/wd/hub/status")
+                .then()
+                .log().all()
+                .statusCode(401);
+    }
 }
 
 
